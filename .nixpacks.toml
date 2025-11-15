@@ -1,0 +1,24 @@
+# Nixpacks configuration for Railway.app deployment
+[phases.setup]
+nixPkgs = ["nodejs_20", "npm", "postgresql", "redis"]
+aptPkgs = ["curl", "git"]
+
+[phases.install]
+cmds = [
+  "cd backend && npm ci --only=production",
+  "cd ../frontend && npm ci"
+]
+
+[phases.build]
+cmds = [
+  "cd backend && npx prisma generate",
+  "cd backend && npm run build",
+  "cd ../frontend && npm run build"
+]
+
+[start]
+cmd = "cd backend && npx prisma migrate deploy && npm start"
+
+[variables]
+NODE_ENV = "production"
+PORT = "3000"

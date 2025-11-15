@@ -1,0 +1,13 @@
+[phases.build]
+cmds = [
+  "curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -",
+  "sudo apt-get install -y nodejs",
+  "cd backend && npm install",
+  "cd backend && npx prisma generate",
+  "cd backend && npm run build",
+  "cd ../frontend && npm install",
+  "cd ../frontend && npm run build"
+]
+
+[start]
+cmd = "cd backend && npx prisma migrate deploy && npm start"

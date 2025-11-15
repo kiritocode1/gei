@@ -1,0 +1,20 @@
+[phases.setup]
+aptPkgs = ["curl", "git"]
+
+[phases.build]
+cmds = [
+  "curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -",
+  "sudo apt-get install -y nodejs",
+  "cd backend && npm ci",
+  "cd backend && npx prisma generate",
+  "cd backend && npm run build",
+  "cd ../frontend && npm ci",
+  "cd ../frontend && npm run build"
+]
+
+[start]
+cmd = "cd backend && npx prisma migrate deploy && npm start"
+
+[variables]
+NODE_ENV = "production"
+PORT = "3000"
